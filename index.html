@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .chat-container {
+            width: 350px;
+            max-width: 90%;
+            margin: 50px auto;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        #chat-box {
+            height: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .message {
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            max-width: 80%;
+            overflow-wrap: anywhere;
+        }
+
+        .user-message {
+            background: #d1e7ff;
+            text-align: right;
+            margin-left: auto;
+        }
+
+        .bot-message {
+            background: #e2e2e2;
+            text-align: left;
+            margin-right: auto;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 5px;
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <h2>Chatbot</h2>
+
+        <div id="chat-box">
+            <div class="message bot-message">
+                Hello! Welcome to our chatbot. How can I help you?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Type your message..."
+                autocomplete="off"
+            >
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        function sendMessage() {
+
+            let input = document.getElementById("user-input");
+            let message = input.value.trim();
+
+            if (message === "") {
+                return;
+            }
+
+            // Display user message
+            addMessage(message, "user-message");
+
+            // Clear input
+            input.value = "";
+
+            // Generate bot reply
+            setTimeout(function() {
+                let reply = getBotReply(message);
+                addMessage(reply, "bot-message");
+            }, 500);
+        }
+
+        function addMessage(message, className) {
+
+            let chatBox = document.getElementById("chat-box");
+
+            let messageDiv = document.createElement("div");
+
+            messageDiv.className = "message " + className;
+
+            messageDiv.textContent = message;
+
+            chatBox.appendChild(messageDiv);
+
+            // Automatically scroll to bottom
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function getBotReply(message) {
+
+            let text = message.toLowerCase();
+
+            if (text.includes("hello") || text.includes("hi")) {
+                return "Hello! How are you today?";
+            }
+
+            else if (text.includes("how are you")) {
+                return "I'm fine! Thank you for asking.";
+            }
+
+            else if (text.includes("your name")) {
+                return "I am a simple JavaScript chatbot.";
+            }
+
+            else if (text.includes("help")) {
+                return "Sure! I am here to help you.";
+            }
+
+            else if (text.includes("time")) {
+                return "Your current time is " +
+                    new Date().toLocaleTimeString();
+            }
+
+            else if (text.includes("date")) {
+                return "Today's date is " +
+                    new Date().toLocaleDateString();
+            }
+
+            else if (text.includes("thank")) {
+                return "You're welcome!";
+            }
+
+            else if (text.includes("bye")) {
+                return "Goodbye! Have a nice day.";
+            }
+
+            else {
+                return "Sorry, I don't understand that. Please ask something else.";
+            }
+        }
+
+        // Send message using Enter key
+        document.getElementById("user-input")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+                    sendMessage();
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>
